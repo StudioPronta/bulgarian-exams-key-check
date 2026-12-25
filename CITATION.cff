@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this table, please cite it and the EXAMS dataset."
+title: "Auditing Bulgarian EXAMS: 229 wrong answer keys in 1,197 questions checked against the official exam papers"
+type: dataset
+authors:
+  - name: Studio Pronta
+    website: "https://studiopronta.github.io/"
+    email: geo@studiopronta.com
+repository-code: "https://github.com/StudioPronta/bulgarian-exams-key-check"
+version: "1.0.0"
+date-released: "2026-12-25"
+license: CC-BY-SA-4.0
+keywords:
+  - Bulgarian
+  - EXAMS
+  - benchmark
+  - answer key
+  - language model evaluation

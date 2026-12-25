@@ -1,0 +1,17 @@
+id,subject,in_test_file,paper_url,question,exams_key,official_answer,rule_answer,number_before_the_letter,official_letter_in_paper,paper_letters_of_options_ABCD,question_similarity,lowest_option_similarity
+499d72a4-7729-11ea-9116-54bef70b159e,Physics,yes,https://zamatura.eu/wp-content/uploads/2020/08/matura-fizika-22-05-2017.pdf,25,A,B,A,37,Г,ВГБА,0.984,0.938
+499d732e-7729-11ea-9116-54bef70b159e,Physics,no,https://zamatura.eu/wp-content/uploads/2020/08/matura-fizika-22-05-2015.pdf,20,B,D,B,40,В,БГАВ,0.744,0.385
+499d7330-7729-11ea-9116-54bef70b159e,Physics,no,https://zamatura.eu/wp-content/uploads/2020/08/matura-fizika-22-05-2015.pdf,22,A,B,A,2,В,БВАГ,0.653,0.91
+499d7334-7729-11ea-9116-54bef70b159e,Physics,no,https://zamatura.eu/wp-content/uploads/2020/08/matura-fizika-22-05-2015.pdf,26,C,D,C,6,Г,БВАГ,1.0,0.414
+4adb393a-7729-11ea-9116-54bef70b159e,Physics,yes,https://zamatura.eu/wp-content/uploads/2020/08/matura-fizika-23-05-2014.pdf,9,C,B,C,29,В,АВГБ,0.993,0.333
+4adb395f-7729-11ea-9116-54bef70b159e,Physics,no,https://zamatura.eu/wp-content/uploads/2020/08/matura-fizika-29-08-2014.pdf,6,B,C,B,26,В,БГВА,0.997,0.0
+4adb396f-7729-11ea-9116-54bef70b159e,Physics,no,https://zamatura.eu/wp-content/uploads/2020/08/matura-fizika-29-08-2014.pdf,22,C,B,C,2,В,ГВБА,1.0,0.667
+4adb3978-7729-11ea-9116-54bef70b159e,Physics,no,https://zamatura.eu/wp-content/uploads/2020/08/matura-fizika-29-08-2014.pdf,31,C,C,C,11,А,ГБАВ,0.997,0.667
+4adb3993-7729-11ea-9116-54bef70b159e,Physics,no,https://zamatura.eu/wp-content/uploads/2020/08/matura-fizika-23-05-2013.pdf,18,D,D,D,38,Г,ВАБГ,0.997,0.0
+4adb39b4-7729-11ea-9116-54bef70b159e,Physics,no,https://zamatura.eu/wp-content/uploads/2020/08/matura-fizika-23-05-2012.pdf,11,B,C,B,31,Г,АБГВ,0.992,0.571
+4adb39d1-7729-11ea-9116-54bef70b159e,Physics,no,https://zamatura.eu/wp-content/uploads/2020/08/matura-fizika-23-05-2012.pdf,40,B,D,B,20,В,АБГВ,0.442,0.859
+4adb39fb-7729-11ea-9116-54bef70b159e,Physics,no,https://zamatura.eu/wp-content/uploads/2020/08/matura-fizika-19-05-2011.pdf,2,A,D,A,22,В,БАГВ,0.995,0.571
+4adb3a71-7729-11ea-9116-54bef70b159e,Physics,no,https://zamatura.eu/wp-content/uploads/2020/08/matura-fizika-17-05-2010.pdf,40,D,D,D,20,А,БВГА,0.129,1.0
+4c05bbbb-7729-11ea-9116-54bef70b159e,Physics,no,https://zamatura.eu/wp-content/uploads/2020/08/matura-fizika-01-09-2009.pdf,6,D,D,D,6,А,БВГА,0.956,0.4
+4c05bbd3-7729-11ea-9116-54bef70b159e,Physics,yes,https://zamatura.eu/wp-content/uploads/2020/08/matura-fizika-01-09-2009.pdf,30,C,C,C,30,А,ВГАБ,1.0,0.5
+47a683e5-7729-11ea-9116-54bef70b159e,Chemistry,yes,https://zamatura.eu/wp-content/uploads/2020/08/matura-himiq-23-05-2018.pdf,2,A,C,A,13,Г,ВБГА,1.0,1.0
