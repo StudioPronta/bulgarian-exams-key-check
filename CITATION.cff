@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this table, please cite it and the EXAMS dataset."
-title: "Auditing Bulgarian EXAMS: 229 wrong answer keys in 1,197 questions checked against the official exam papers"
+title: "Auditing Bulgarian EXAMS: 229 wrong answer keys, a rule that reproduces them, and their spread to INCLUDE and INCLUDE-2.0"
 type: dataset
 authors:
   - name: Studio Pronta

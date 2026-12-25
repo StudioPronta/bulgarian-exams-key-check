@@ -25,13 +25,13 @@ def rows(dataset, config):
             return out
 
 
-def norm(x):
-    x = html.unescape(re.sub(r"\s+", " ", x)).lower().translate(str.maketrans("aceopxykmhtbi", "асеорхукмнтви"))
-    return re.sub(r"[\W_]+", "", x)
+def norm(x):  # keep signs, commas and symbols: "pH < 7" and "pH > 7" are different answers
+    x = html.unescape(x).lower().translate(str.maketrans("aceopxykmhtbi–−—", "асеорхукмнтви---"))
+    return re.sub(r"\s+", "", x).strip(".;,")
 
 
 def bare(x):  # without a leading option letter such as "В) "
-    return norm(re.sub(r"^\s*[A-DА-Га-г][).]\s*", "", x))
+    return norm(re.sub(r"^\s*[A-DА-Га-г]?\)\s*|^\s*[A-DА-Га-г]\.\s+", "", x))
 
 
 exams = {}
@@ -58,14 +58,14 @@ for dataset, config, out in (("CohereLabs/include-base-44", "Bulgarian", "includ
         choices = x.get("choices") or [x["option_" + c] for c in "abcd"]
         a = str(x["answer"])
         given = bare(choices["ABCD".index(a) if a in "ABCD" else int(a)])
-        twins = []  # EXAMS asks a few questions twice: take the copy with the same answer first
+        twins = []  # EXAMS asks a few questions twice: take the copy with the same answer, then one we could check
         for i in by_stem.get(norm(x["question"]), []):
             options = {c["label"]: bare(c["text"]) for c in exams[i]["question"]["choices"]}
             if sorted(options.values()) == sorted(map(bare, choices)):
-                twins.append((options[exams[i]["answerKey"]] != given, i, options))
+                twins.append((options[exams[i]["answerKey"]] != given, i not in official, i, options))
         if not twins:
             continue
-        differs, i, options = min(twins, key=lambda t: t[:2])
+        differs, _, i, options = min(twins, key=lambda t: t[:3])
         subject = exams[i]["info"]["subject"]
         n += 1
         same += not differs

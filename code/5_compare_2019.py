@@ -1,9 +1,9 @@
 """Are the EXAMS questions already in the Bulgarian dataset that the same authors published in 2019?
-Usage: python 3_compare_2019.py test.jsonl"""
+Usage: python 5_compare_2019.py test.jsonl"""
 import collections, json, re, sys, urllib.request
 
 URL = "https://raw.githubusercontent.com/mhardalov/bg-reason-BERT/HEAD/data/bg_rc-v1.0.json"
-norm = lambda x: re.sub(r"[\W_]+", "", x.lower())
+norm = lambda x: re.sub(r"\s+", "", x.lower()).strip(").;,")  # keep signs and symbols
 old = collections.defaultdict(list)
 for exams in json.load(urllib.request.urlopen(URL, timeout=60))["data"].values():
     for exam in exams:
