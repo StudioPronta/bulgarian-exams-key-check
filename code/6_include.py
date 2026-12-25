@@ -3,7 +3,7 @@ Usage, from the main folder: python code/6_include.py   (downloads the two publi
 import collections, csv, html, io, json, re, tarfile, time, urllib.parse, urllib.request
 
 EXAMS = "https://raw.githubusercontent.com/mhardalov/exams-qa/HEAD/data/exams/%s.jsonl.tar.gz"
-HF = "https://datasets-server.huggingface.co/rows?dataset=%s&config=%s&split=test&offset=%d&length=100"
+HF = "https://datasets-server.huggingface.co/rows?dataset=%s&config=%s&split=%s&offset=%d&length=100"
 
 
 def get(url):
@@ -16,10 +16,10 @@ def get(url):
             time.sleep(wait)
 
 
-def rows(dataset, config):
+def rows(dataset, config, split):
     out = []
     while True:
-        page = json.loads(get(HF % (urllib.parse.quote(dataset, safe=""), config, len(out))))
+        page = json.loads(get(HF % (urllib.parse.quote(dataset, safe=""), config, split, len(out))))
         out += [r["row"] for r in page["rows"]]
         if not page["rows"] or len(out) >= page["num_rows_total"]:
             return out
@@ -51,9 +51,10 @@ for f in ("official-check.csv", "reading-rule.csv", "reading-rule-by-hand.csv"):
     for r in csv.DictReader(open("data/" + f, encoding="utf8")):
         official[r["id"]] = r["official_answer"]
 
-for dataset, config, out in (("CohereLabs/include-base-44", "Bulgarian", "include-base-44-wrong.csv"),
-                             ("epfl-nlp/include-2.0", "bulgarian", "include-2.0-wrong.csv")):
-    data, n, same, checked, wrong = rows(dataset, config), 0, 0, collections.Counter(), []
+for dataset, config, split, out in (("CohereLabs/include-base-44", "Bulgarian", "test", "include-base-44-wrong.csv"),
+                                    ("CohereLabs/include-base-44", "Bulgarian", "validation", "include-base-44-validation-wrong.csv"),
+                                    ("epfl-nlp/include-2.0", "bulgarian", "test", "include-2.0-wrong.csv")):
+    data, n, same, checked, wrong = rows(dataset, config, split), 0, 0, collections.Counter(), []
     for x in data:
         choices = x.get("choices") or [x["option_" + c] for c in "abcd"]
         a = str(x["answer"])
@@ -73,7 +74,7 @@ for dataset, config, out in (("CohereLabs/include-base-44", "Bulgarian", "includ
             checked[subject] += 1
             if options[official[i]] != given:
                 wrong.append([i, subject, exams[i]["answerKey"], official[i]])
-    print(dataset, len(data), "Bulgarian questions,", n, "found in EXAMS,", same, "with the same answer")
+    print(dataset, split, len(data), "Bulgarian questions,", n, "found in EXAMS,", same, "with the same answer")
     print("  compared with the official answer:", sum(checked.values()), dict(checked))
     print("  wrong:", len(wrong), dict(collections.Counter(w[1] for w in wrong)))
     with open("data/" + out, "w", newline="", encoding="utf8") as f:

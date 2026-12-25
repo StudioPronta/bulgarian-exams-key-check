@@ -45,7 +45,7 @@ Wrong Bulgarian physics and chemistry keys were first reported by Jonny Nadeau o
 | `same_option_order` | whether EXAMS lists the options in the order of the paper |
 | `paper_letter`, `paper_question`, `paper_url` | where to check it yourself |
 
-To repair your evaluation, replace `dataset_key` with `official_answer` for these ids, with one exception.
+To repair your evaluation, replace `dataset_key` with `official_answer` for these ids, with one exception. Ready-to-use corrections for EXAMS, INCLUDE and INCLUDE-2.0 are on [Hugging Face](https://huggingface.co/datasets/StudioPronta/bulgarian-exams-key-check).
 
 **The exception: `47a68409`, salt in the water for boiling eggs.** The official key says that salt lowers the boiling point of water. It raises it. Use D.
 
@@ -141,7 +141,9 @@ We asked these 50 questions to the same two versions of BgGPT:
 
 With the INCLUDE answers, the older model comes out ahead. With the official ones, the newer model does. The set is small and the gaps are one to four questions, so this shows what wrong keys can do to a ranking. It does not measure the exact distance between the two models. For nine of the 19 biology questions we did not find the official answer, and the audited key is the one in INCLUDE. Each question was asked once, on 25 December 2026, at temperature 0.
 
-The tables are [`data/include-base-44-wrong.csv`](data/include-base-44-wrong.csv), [`data/include-2.0-wrong.csv`](data/include-2.0-wrong.csv) and [`data/include-science-50.csv`](data/include-science-50.csv).
+**The validation split.** INCLUDE-base-44 also has 15 Bulgarian validation questions, in three blocks of five. We could compare eight of them, and the first two have a wrong answer. Both are in the science block. If that block is used as five examples in a prompt, two of the five are wrong. We do not know which examples the authors or other teams used. We added this check after version 1.0.0 of the Zenodo archive.
+
+The tables are [`data/include-base-44-wrong.csv`](data/include-base-44-wrong.csv), [`data/include-base-44-validation-wrong.csv`](data/include-base-44-validation-wrong.csv), [`data/include-2.0-wrong.csv`](data/include-2.0-wrong.csv) and [`data/include-science-50.csv`](data/include-science-50.csv).
 
 ## Reported to the authors
 
