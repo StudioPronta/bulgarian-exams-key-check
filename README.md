@@ -1,5 +1,7 @@
 # Auditing Bulgarian EXAMS: 229 wrong answer keys, a rule that reproduces them, and their spread to INCLUDE and INCLUDE-2.0
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25621158.svg)](https://doi.org/10.5281/zenodo.25621158)
+
 By [Studio Pronta](https://studiopronta.github.io/), Sofia, Bulgaria. December 2026.
 
 [EXAMS](https://github.com/mhardalov/exams-qa) is a public set of school exam questions used to test language models. Its Bulgarian test file has 1,472 questions. We looked for each of them in the state exam papers of Bulgaria, which are still online with their official answers.
@@ -180,7 +182,7 @@ The exam questions themselves are not copied here. The tables hold ids, letters 
 
 ## Cite
 
-> Studio Pronta (2026). Auditing Bulgarian EXAMS: 229 wrong answer keys, a rule that reproduces them, and their spread to INCLUDE and INCLUDE-2.0. https://github.com/StudioPronta/bulgarian-exams-key-check
+> Studio Pronta (2026). Auditing Bulgarian EXAMS: 229 wrong answer keys, a rule that reproduces them, and their spread to INCLUDE and INCLUDE-2.0 (version 1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25621158
 
 Please also cite EXAMS: Hardalov et al., EMNLP 2020. For the INCLUDE questions, cite Romanou et al., 2024 and 2026.
 

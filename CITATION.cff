@@ -7,6 +7,7 @@ authors:
     website: "https://studiopronta.github.io/"
     email: geo@studiopronta.com
 repository-code: "https://github.com/StudioPronta/bulgarian-exams-key-check"
+doi: "10.5281/zenodo.25621158"
 version: "1.0.0"
 date-released: "2026-12-25"
 license: CC-BY-SA-4.0
